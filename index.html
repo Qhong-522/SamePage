@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="warm-paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="同页 SamePage — 简约、护眼、纯前端零服务器的好友实时共读 Web 电子书阅读器，支持 EPUB、PDF、TXT。" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F6F1E7' stroke='%232F2A24' stroke-opacity='0.18'/%3E%3Cpath d='M8.5 9.5C8.5 8.67 9.17 8 10 8h5.5c1.1 0 2 .9 2 2v13.5c-.75-.6-1.65-.9-2.6-.9H10c-.83 0-1.5-.67-1.5-1.5V9.5Z' fill='%23C27D72' fill-opacity='0.26' stroke='%232F2A24' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M23.5 9.5c0-.83-.67-1.5-1.5-1.5h-5.5c-1.1 0-2 .9-2 2v13.5c.75-.6 1.65-.9 2.6-.9H22c.83 0 1.5-.67 1.5-1.5V9.5Z' fill='%236E8CA0' fill-opacity='0.22' stroke='%232F2A24' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>同页 · SamePage</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('samepage:prefs:v1');
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          var allowed = ['warm-paper', 'soft-white', 'sage-green', 'warm-night'];
+          if (parsed && allowed.indexOf(parsed.theme) !== -1) {
+            document.documentElement.setAttribute('data-theme', parsed.theme);
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

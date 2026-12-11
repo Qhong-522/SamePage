@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="warm-paper"] {
+  --sp-bg: #F6F1E7;
+  --sp-surface: #EEE7D8;
+  --sp-surface-elevated: #FBF8F1;
+  --sp-chrome: rgba(246, 241, 231, 0.88);
+  --sp-text: #2F2A24;
+  --sp-muted: #706557;
+  --sp-border: rgba(47, 42, 36, 0.11);
+  --sp-border-strong: rgba(47, 42, 36, 0.2);
+  --sp-subtle: rgba(47, 42, 36, 0.048);
+  --sp-subtle-hover: rgba(47, 42, 36, 0.085);
+  --sp-accent: #8C624A;
+  --sp-accent-soft: rgba(140, 98, 74, 0.13);
+  --sp-selection: rgba(196, 154, 98, 0.28);
+  --sp-shadow-soft: 0 8px 30px rgba(47, 42, 36, 0.08);
+  --sp-page-shadow: 0 2px 14px rgba(47, 42, 36, 0.075);
+  --sp-pdf-page-bg: #FFFFFF;
+  color-scheme: light;
+}
+
+html[data-theme="soft-white"] {
+  --sp-bg: #FAF9F6;
+  --sp-surface: #F1EFEA;
+  --sp-surface-elevated: #FFFFFF;
+  --sp-chrome: rgba(250, 249, 246, 0.88);
+  --sp-text: #262626;
+  --sp-muted: #686660;
+  --sp-border: rgba(38, 38, 38, 0.095);
+  --sp-border-strong: rgba(38, 38, 38, 0.19);
+  --sp-subtle: rgba(38, 38, 38, 0.042);
+  --sp-subtle-hover: rgba(38, 38, 38, 0.078);
+  --sp-accent: #596A76;
+  --sp-accent-soft: rgba(89, 106, 118, 0.12);
+  --sp-selection: rgba(110, 140, 160, 0.24);
+  --sp-shadow-soft: 0 8px 28px rgba(24, 24, 24, 0.07);
+  --sp-page-shadow: 0 2px 14px rgba(24, 24, 24, 0.065);
+  --sp-pdf-page-bg: #FFFFFF;
+  color-scheme: light;
+}
+
+html[data-theme="sage-green"] {
+  --sp-bg: #E8F0E6;
+  --sp-surface: #DCE7D9;
+  --sp-surface-elevated: #F2F7F1;
+  --sp-chrome: rgba(232, 240, 230, 0.88);
+  --sp-text: #263327;
+  --sp-muted: #596C5B;
+  --sp-border: rgba(38, 51, 39, 0.105);
+  --sp-border-strong: rgba(38, 51, 39, 0.2);
+  --sp-subtle: rgba(38, 51, 39, 0.048);
+  --sp-subtle-hover: rgba(38, 51, 39, 0.085);
+  --sp-accent: #4F7256;
+  --sp-accent-soft: rgba(79, 114, 86, 0.13);
+  --sp-selection: rgba(111, 148, 120, 0.26);
+  --sp-shadow-soft: 0 8px 28px rgba(32, 46, 33, 0.075);
+  --sp-page-shadow: 0 2px 14px rgba(32, 46, 33, 0.07);
+  --sp-pdf-page-bg: #FFFFFF;
+  color-scheme: light;
+}
+
+html[data-theme="warm-night"] {
+  --sp-bg: #1E1D1B;
+  --sp-surface: #262421;
+  --sp-surface-elevated: #2E2B27;
+  --sp-chrome: rgba(30, 29, 27, 0.88);
+  --sp-text: #CFC9BE;
+  --sp-muted: #91897D;
+  --sp-border: rgba(207, 201, 190, 0.125);
+  --sp-border-strong: rgba(207, 201, 190, 0.24);
+  --sp-subtle: rgba(207, 201, 190, 0.062);
+  --sp-subtle-hover: rgba(207, 201, 190, 0.11);
+  --sp-accent: #C4A27E;
+  --sp-accent-soft: rgba(196, 162, 126, 0.16);
+  --sp-selection: rgba(196, 162, 126, 0.3);
+  --sp-shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.36);
+  --sp-page-shadow: 0 2px 18px rgba(0, 0, 0, 0.32);
+  --sp-pdf-page-bg: #262421;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--sp-bg);
+  color: var(--sp-text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+::selection {
+  background: var(--sp-selection);
+}
+
+.font-literary {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+}
+
+/* Restrained scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sp-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sp-muted);
+}
+
+/* PDF.js transparent text layer alignment */
+.sp-pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.sp-pdf-text-layer.box-mode {
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.sp-pdf-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.sp-pdf-text-layer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+.sp-pdf-text-layer ::selection {
+  background: var(--sp-selection);
+  color: transparent;
+}
+
+.sp-pdf-text-layer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: -1;
+  cursor: default;
+  user-select: none;
+}
+
+.sp-pdf-text-layer .endOfContent.active {
+  top: 0;
+}
+
+/* Smooth collaborator cursor motion */
+.sp-remote-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform 68ms linear, opacity 360ms ease;
+  z-index: 28;
+}
+
+/* "Look here" concentric ripple */
+@keyframes sp-ripple-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes sp-ripple-label {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.95);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -2px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.98);
+  }
+}
+
+.sp-ping-ring {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border-width: 1.75px;
+  border-style: solid;
+  pointer-events: none;
+  animation: sp-ripple-ring 1.45s cubic-bezier(0.18, 0.72, 0.25, 1) forwards;
+}
+
+.sp-ping-ring-delayed {
+  animation-delay: 260ms;
+  opacity: 0;
+}
+
+.sp-ping-label {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: sp-ripple-label 1.55s ease forwards;
+}
+
+/* Flash highlight when jumping from annotations sidebar */
+@keyframes sp-flash-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 transparent;
+    filter: brightness(1);
+  }
+  25% {
+    box-shadow: 0 0 0 4px var(--sp-accent-soft);
+    filter: brightness(0.92);
+  }
+  55% {
+    box-shadow: 0 0 0 6px var(--sp-accent-soft);
+    filter: brightness(0.9);
+  }
+}
+
+.sp-highlight-flash {
+  animation: sp-flash-pulse 1.5s ease-in-out 1;
+}
+
+@keyframes sp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sp-popover-enter {
+  animation: sp-fade-up 150ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Custom subtle range input */
+input[type="range"].sp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].sp-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--sp-border-strong);
+}
+
+input[type="range"].sp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border-radius: 999px;
+  background: var(--sp-accent);
+  border: 2px solid var(--sp-surface-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].sp-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].sp-range::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--sp-border-strong);
+}
+
+input[type="range"].sp-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--sp-accent);
+  border: 2px solid var(--sp-surface-elevated);
+}
